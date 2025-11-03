@@ -1,0 +1,56 @@
+!DOCTYPE html
+html
+head
+    titleМоя первая играtitle
+    script src=httpstelegram.orgjstelegram-web-app.jsscript
+    style
+        body {
+            font-family Arial;
+            text-align center;
+            padding 20px;
+            background #f0f0f0;
+        }
+        .game-area {
+            background white;
+            padding 20px;
+            border-radius 10px;
+            margin 20px auto;
+            max-width 300px;
+        }
+        button {
+            background #0088cc;
+            color white;
+            border none;
+            padding 10px 20px;
+            margin 10px;
+            border-radius 5px;
+            cursor pointer;
+        }
+    style
+head
+body
+    div class=game-area
+        h2🎮 Угадай число!h2
+        pЯ загадал число от 1 до 10p
+        button onclick=checkNumber(1)1button
+        button onclick=checkNumber(2)2button
+        button onclick=checkNumber(3)3button
+        !-- Добавьте кнопки до 10 --
+        p id=resultp
+    div
+
+    script
+        let secretNumber = Math.floor(Math.random()  10) + 1;
+        
+        function checkNumber(number) {
+            if(number === secretNumber) {
+                document.getElementById('result').innerHTML = 🎉 Угадал! Ты победил!;
+                document.getElementById('result').style.color = green;
+            } else {
+                document.getElementById('result').innerHTML = ❌ Не угадал! Попробуй еще;
+                document.getElementById('result').style.color = red;
+            }
+        }
+    script
+body
+html
